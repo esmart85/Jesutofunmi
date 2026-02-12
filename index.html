@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Jesutofunmi Victoria | Valentine 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.4.2/photoswipe.min.css">
+    
+    <style>
+        :root { --rose-50: #fff1f2; --rose-400: #fb7185; --rose-600: #e11d48; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--rose-50); color: #4c0519; overflow-x: hidden; scroll-behavior: smooth; }
+        .serif { font-family: 'DM Serif Display', serif; }
+        nav { backdrop-filter: blur(12px); background: rgba(255, 241, 242, 0.8); border-bottom: 1px solid rgba(251, 113, 133, 0.1); }
+        #walking-text::after { content: "|"; color: #fb7185; animation: blink 1s step-end infinite; margin-left: 4px; }
+        @keyframes blink { from, to { opacity: 1; } 50% { opacity: 0; } }
+        .hero-image-container { width: 90%; max-width: 800px; margin: 2rem auto; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(225, 29, 72, 0.15); border: 8px solid white; }
+        .hero-image-container img { width: 100%; height: auto; display: block; border-radius: 12px; cursor: zoom-in; }
+        .floating-heart { position: fixed; pointer-events: none; z-index: -1; opacity: 0.15; animation: floatUp 10s linear infinite; }
+        @keyframes floatUp { 0% { transform: translateY(110vh) rotate(0deg); } 100% { transform: translateY(-10vh) rotate(360deg); } }
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .btn-experience { background: var(--rose-600); color: white; padding: 1rem 2.5rem; border-radius: 9999px; font-weight: 600; letter-spacing: 0.1em; transition: all 0.3s ease; box-shadow: 0 10px 20px rgba(225, 29, 72, 0.2); display: inline-block; cursor: pointer; }
+        .memory-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: white; padding: 10px; border-radius: 20px; }
+        .memory-grid a { width: 100%; height: 200px; }
+        .memory-grid a:first-child { grid-column: span 2; height: 350px; }
+        .memory-grid img, .single-memory-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; transition: transform 0.3s ease; }
+        .single-memory-img { background: white; padding: 10px; border-radius: 20px; }
+        
+        /* Hidden state for the surprise */
+        #memories { display: none; opacity: 0; }
+        #memories.show-now { display: block !important; opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed top-0 w-full z-50 px-8 py-5 flex justify-between items-center">
+        <div class="serif text-rose-600 text-2xl font-bold tracking-tighter">Jesutofunmi.</div>
+        <div class="flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em] text-rose-400">
+            <a href="javascript:void(0)" onclick="resetToHome()" class="hover:text-rose-600">Home</a>
+            <a href="javascript:void(0)" onclick="revealMemories()" class="hover:text-rose-600">Memories</a>
+        </div>
+    </nav>
+
+    <header class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative pt-32">
+        <div class="w-full">
+            <h2 class="uppercase tracking-[0.5em] text-[10px] font-bold text-rose-400 mb-6">Valentine's Digital Tribute</h2>
+            <h1 class="serif text-4xl md:text-7xl text-rose-600 leading-tight mb-6 uppercase min-h-[140px]">
+                <span id="walking-text"></span>
+            </h1>
+            <div class="reveal mb-12 max-w-lg mx-auto">
+                <p class="text-rose-800/60 font-light leading-relaxed italic">Welcome to your special corner of the internet, beautiful… this space exists just for you, to celebrate you and remind you that daddy loves you 😂💛</p>
+            </div>
+            <div class="hero-image-container pswp-gallery">
+                <a href="simple/tofs.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank">
+                    <img src="simple/tofs.jpg" alt="Jesutofunmi Victoria">
+                </a>
+            </div>
+            <div class="reveal max-w-2xl mx-auto bg-white/30 backdrop-blur-sm p-8 rounded-[2rem] border border-white/50 my-12">
+                <h3 class="serif text-2xl text-rose-700 mb-6">Why You Are Special</h3>
+                <div class="text-rose-800/80 space-y-4 text-left font-light leading-relaxed">
+                    <p>✨ <strong>Your Energy:</strong> You walk into a room and everything feels lighter. It’s effortless, natural, and impossible not to notice..Tofunmi my guyyyyyyyyyyyyyyyyyy😂❤</p>
+                    <p>✨ <strong>Your Heart:</strong> You have a rare kind of kindness — the kind that forgives even when it isn’t expected. Talking to you feels easy and comforting, and you somehow always end up being my favorite part of the day.</p>
+                    <p>✨ <strong>Your Strength:</strong> You carry yourself with this quiet confidence that’s honestly so attractive. No matter how much I tease you about our “big tummy,” you never get offended — you just laugh it off 😂. Even when things get tough, you handle it with grace and strength. You’re truly a force, Jesutofunmi, and you know I’m proud of you.❤</p>
+                </div>
+            </div>
+            <div class="reveal pb-20">
+                <button onclick="revealMemories()" class="btn-experience text-xs uppercase tracking-widest">Take a peek (only for your eyes)</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="memories" class="py-24 bg-white pswp-gallery">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h3 class="serif text-4xl text-rose-700 mb-4">The Memory Vault</h3>
+                <div class="h-1 w-20 bg-rose-200 mx-auto"></div>
+            </div>
+
+            <div class="reveal mb-32">
+                <p class="text-[10px] font-bold text-rose-400 uppercase tracking-[0.3em] mb-4">Memory #1</p>
+                <div class="single-memory-img shadow-2xl border-4 border-rose-50 mb-8">
+                    <a href="simple/memory1.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank">
+                        </a>
+                </div>
+                <h4 class="serif text-3xl text-rose-800 mb-6">Our First Encounter</h4>
+                <p class="text-rose-900/70 italic leading-relaxed">"Do you still remember how we met...? I remember that particular evening when you were talking to one of my guys, and the werey put you on loudspeaker 😂. All of us in the room were shocked at how tiny and melodious your voice was — seriously, it was too beautiful to the ears! By the end of the night, you were talking to all of us. Imagine… you captured four boys just with your voice — chaiiiii 😂.
+
+I remember trying to form a deep voice to impress you, blah blah blah, and eventually, I just texted you. And that’s how our little friendship journey started… back then when I still had a massive crush on you 😂. Poor me, you can’t blame me, right? I even asked you out stylishly — well, as stylishly as I could back then — but you told me you don’t date guys younger than you. I was heartbroken, but I still had to remain friends with you.
+
+Honestly, something like that can’t happen again 😏. If I ask a girl out and she says no, that’s it — the end. But you? You were the only exception… so yeah, feel special, young lady 😂."</p>
+            </div>
+
+            <div class="reveal mb-32">
+                <p class="text-[10px] font-bold text-rose-400 uppercase tracking-[0.3em] mb-4">Memory #2</p>
+                <div class="memory-grid shadow-2xl border-4 border-rose-50 mb-8">
+                    <a href="simple/a.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/a.jpg"></a>
+                    <a href="simple/b.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/b.jpg"></a>
+                    <a href="simple/c.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/c.jpg"></a>
+                    <a href="simple/d.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/d.jpg"></a>
+                    <a href="simple/e.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/e.jpg"></a>
+                    <a href="simple/f.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/f.jpg"></a>
+                    <a href="simple/g.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/g.jpg"></a>
+                </div>
+                <h4 class="serif text-3xl text-rose-800 mb-6">The Moments Between</h4>
+                <p class="text-rose-900/70 italic leading-relaxed">You have this incredible way of making even the most ordinary conversations feel special. It’s like you sprinkle a little magic on every word, turning what could be boring or random into something I actually look forward to. Honestly, you’re one of a kind… the kind of person who can make me laugh, think, and occasionally do things I probably shouldn’t 😂😂. Somehow, you’ve taught me a few “bad” habits, but I can’t even be mad about it — talking to you, joking with you, and just being around you makes everything more fun. You have this rare talent for making the simplest moments feel memorable, and honestly, I don’t know what I’d do without your energy and your charm.</p>
+            </div>
+
+            <div class="reveal mb-32">
+                <p class="text-[10px] font-bold text-rose-400 uppercase tracking-[0.3em] mb-4">Memory #3</p>
+                <div class="memory-grid shadow-2xl border-4 border-rose-50 mb-8">
+                    <a href="simple/h.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/h.jpg"></a>
+                    <a href="simple/i.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/i.jpg"></a>
+                    <a href="simple/j.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/j.jpg"></a>
+                </div>
+                <h4 class="serif text-3xl text-rose-800 mb-6">Our First Outing</h4>
+                <p class="text-rose-900/70 italic leading-relaxed">"I met this amazing, proud girl back in 2022… and guess what? She finally agreed to go on a semi-date with me on 5th December 2025. Can you imagine?! 😳 She even timed me, saying she wouldn’t stay more than so-so-so many hours. She’s way too blunt sometimes — I even forgot, she almost changed her mind on the day itself. I was almost ready to end our friendship… you can’t blame me, I can be petty and childish sometimes 😂.
+
+I remember at one point during the outing, she literally told me to stop staring at her chest… which, okay, guilty as charged 😅. I mean, you can’t blame me — she looked insanely attractive that night, even in simple clothes. I always knew you were pretty, but that night I realized… you’re stunning, as a whole lady. I was sooooo embarrassed, but of course, a “hard guy” never shows emotion 😎😂.Anyway, I love you like that, dear tofs… ❤</p>
+            </div>
+
+            <div class="reveal mb-32">
+                <p class="text-[10px] font-bold text-rose-400 uppercase tracking-[0.3em] mb-4">Memory #4</p>
+                <div class="memory-grid shadow-2xl border-4 border-rose-50 mb-8">
+                    <a href="simple/k.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/k.jpg"></a>
+                    <a href="simple/m.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/m.jpg"></a>
+                    <a href="simple/l.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/l.jpg"></a>
+                    <a href="simple/n.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/n.jpg"></a>
+                    <a href="simple/o.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/o.jpg"></a>
+                    <a href="simple/p.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/p.jpg"></a>
+                    <a href="simple/q.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/q.jpg"></a>
+                    <a href="simple/r.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/r.jpg"></a>
+                    <a href="simple/s.jpg" data-pswp-width="1200" data-pswp-height="1600" target="_blank"><img src="simple/s.jpg"></a>
+                </div>
+                <h4 class="serif text-3xl text-rose-800 mb-6">Throwbacks😂</h4>
+                <p class="text-rose-900/70 italic leading-relaxed">Looking back at the very first moments I met you… who knew that tiny, short, proud, amazing girl from 2022 would somehow steal my heart? From that day to our semi-date in December 2025, every memory — the laughs, the teasing,the late night calls🌚 the embarrassing moments — has been a little piece of why I can’t stop thinking about you. Here’s to the journey that started it all, and to all the trouble and joy you’ve brought into my life since 😏💖</p>
+            </div>
+
+            <div class="reveal bg-[#fffcf9] rounded-[2.5rem] p-10 md:p-16 text-center mb-32 border border-rose-100 shadow-sm">
+                <p class="italic text-rose-400 text-sm mb-4 tracking-wide">A note for you</p>
+                <h3 class="serif text-3xl md:text-5xl text-rose-800 mb-10">To My Favorite Person</h3>
+                <div class="space-y-8 text-rose-900/80 font-light leading-relaxed md:text-lg italic">
+                    <p>Even though I usually act all nonchalant and sometimes go quiet like I don’t care… the truth is, you’re always on my mind. Your laugh, your energy, and the way you just are…</p>
+                    <p>honestly, you make life way more fun. So for Valentine’s Day, I just want to remind you that you’re unforgettable, impossible to ignore, and yeah… my favorite female friend 😏💖</p>
+                    <p>"I hope this year brings you as much joy as you bring to everyone around you. You deserve the world and i hope God grant you a man of your inner desire🌚"</p>
+                </div>
+                <div class="h-px bg-gradient-to-r from-transparent via-rose-300 to-transparent w-3/4 mx-auto my-10"></div>
+                <p class="uppercase tracking-[0.4em] text-[10px] font-bold text-rose-400">With Love</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center bg-rose-50">
+        <div class="serif text-2xl text-rose-600 mb-4 px-4">Made with ❤ for Jesutofunmi Victoria</div>
+        <p class="text-rose-300 text-xs uppercase tracking-widest">Valentine 2026</p>
+    </footer>
+
+    <script type="module">
+        import PhotoSwipeLightbox from 'https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.4.2/photoswipe-lightbox.esm.min.js';
+        const lightbox = new PhotoSwipeLightbox({
+            gallery: '.pswp-gallery',
+            children: 'a',
+            pswpModule: () => import('https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.4.2/photoswipe.esm.min.js')
+        });
+        lightbox.init();
+
+        // One unified script for the surprise reveal
+        window.revealMemories = function() {
+            const memSection = document.getElementById('memories');
+            if (memSection) {
+                memSection.classList.add('show-now');
+                setTimeout(() => {
+                    memSection.scrollIntoView({ behavior: 'smooth' });
+                    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+                }, 100);
+            }
+        };
+
+        // NEW: Reset logic for the Home link
+        window.resetToHome = function() {
+            const memSection = document.getElementById('memories');
+            if (memSection) {
+                memSection.classList.remove('show-now');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                document.querySelectorAll('.reveal').forEach(el => el.classList.remove('active'));
+            }
+        };
+
+        const line1 = "HAPPY VALENTINE,";
+        const line2 = "JESUTOFUNMI VICTORIA.";
+        const container = document.getElementById('walking-text');
+        let charIndex = 0, isFirstLine = true;
+
+        function typeWriter() {
+            if (isFirstLine) {
+                if (charIndex < line1.length) {
+                    container.innerHTML += line1.charAt(charIndex++);
+                    setTimeout(typeWriter, 70);
+                } else {
+                    container.innerHTML += "<br><span class='italic text-rose-400 font-light text-2xl md:text-5xl'>";
+                    charIndex = 0; isFirstLine = false;
+                    setTimeout(typeWriter, 400); 
+                }
+            } else if (charIndex < line2.length) {
+                container.innerHTML += line2.charAt(charIndex++);
+                setTimeout(typeWriter, 80);
+            }
+        }
+        setTimeout(typeWriter, 800);
+
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤'; heart.className = 'floating-heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }, 2500);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
